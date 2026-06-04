@@ -1,0 +1,48 @@
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Load dataset
+df = pd.read_csv("ecommerce_data.csv")
+
+# Display first 5 rows
+print("Dataset Preview:")
+print(df.head())
+
+# Total Revenue
+total_revenue = df['Amount'].sum()
+print("\nTotal Revenue:", total_revenue)
+
+# Average Order Value
+avg_order = df['Amount'].mean()
+print("Average Order Value:", round(avg_order, 2))
+
+# Top 10 Customers by Spending
+top_customers = df.groupby('Customer_ID')['Amount'].sum() \
+                  .sort_values(ascending=False).head(10)
+
+print("\nTop 10 Customers:")
+print(top_customers)
+
+# Most Popular Product Categories
+popular_categories = df['Category'].value_counts()
+print("\nPopular Categories:")
+print(popular_categories)
+
+# Purchase Frequency
+purchase_frequency = df['Customer_ID'].value_counts().head(10)
+
+# Visualization - Top Customers
+plt.figure(figsize=(8,5))
+top_customers.plot(kind='bar')
+plt.title("Top 10 Customers by Spending")
+plt.xlabel("Customer ID")
+plt.ylabel("Total Spending")
+plt.show()
+
+# Visualization - Product Categories
+plt.figure(figsize=(8,5))
+popular_categories.plot(kind='bar')
+plt.title("Popular Product Categories")
+plt.xlabel("Category")
+plt.ylabel("Number of Purchases")
+plt.show()
